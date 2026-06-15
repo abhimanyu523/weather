@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WeatherSphere Engine --- Ultimate Ultra Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-day-clear">
+
+    <canvas id="atmosphere-engine-canvas"></canvas>
+    <div id="screen-lightning-shroud"></div>
+    <div id="screen-frost-overlay"></div>
+    <div id="screen-fog-veil"></div>
+    
+    <div class="app-container">
+       
+        <header class="glass-card premium-hud fiber-glow">
+            <div class="brand-matrix">
+                <i class="fa-solid fa-circle-nodes core-pulse"></i>
+                <div>
+                    <h2>WEATHERSPHERE</h2>
+                    <p class="sys-status">COSMIC SIMULATOR // ONLINE</p>
+                </div>
+            </div>
+            <div class="search-quantum-core">
+                <div class="search-bar-flex">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                    <input type="text" id="search-input" placeholder="Type city name... (e.g., Tokyo, London, New York)">
+                    <button id="voice-activation-btn" title="Voice Search"><i class="fa-solid fa-microphone"></i></button>
+                    <div id="search-results-dropdown" class="glass-dropdown hidden"></div>
+                </div>
+                <div class="trending-panel">
+                    <span>TRENDING:</span>
+                    <span class="trend-tag" onclick="forceSystemLaunch('tokyo')">Tokyo</span>
+                    <span class="trend-tag" onclick="forceSystemLaunch('cairo')">Cairo</span>
+                    <span class="trend-tag" onclick="forceSystemLaunch('reykjavik')">Reykjavik</span>
+                    <span class="trend-tag" onclick="forceSystemLaunch('moscow')">Moscow</span>
+                </div>
+            </div>
+            <div class="gamification-tracker glass-card">
+                <div class="streak-badge"><i class="fa-solid fa-fire-flame-curved"></i> Streak: <span id="streak-days">1</span> Day</div>
+                <div class="visited-count"><i class="fa-solid fa-passport"></i> Visited: <span id="cities-count">1</span>/10</div>
+                <div class="badge-icon-tray" id="badge-tray"></div>
+            </div>
+        </header>
+
+        <main class="dashboard-core-grid">
+            <!-- LEFT COLUMN -->
+            <div class="grid-column-stack">
+                <section class="glass-card main-hero-card text-chromatic">
+                    <div class="hero-meta">
+                        <div>
+                            <h1 id="node-city-title">Initializing...</h1>
+                            <p id="live-ticking-clock">TIME: 00:00:00</p>
+                        </div>
+                        <span id="node-country-flag" class="geo-flag">🌐</span>
+                    </div>
+                    <div class="hero-measurement-box">
+                        <div class="temp-numerical-wrap">
+                            <span id="node-main-temperature">--</span><span class="deg-symbol">°C</span>
+                        </div>
+                        <div class="condition-meta">
+                            <i id="node-weather-icon" class="fa-solid fa-xl fa-cloud-sun"></i>
+                            <p id="node-weather-description">Loading Matrix Dynamics...</p>
+                        </div>
+                    </div>
+                    <div class="min-max-strip">
+                        <span>Feels Like: <strong id="node-feels-like">--°C</strong></span>
+                        <span>Min: <strong id="node-temp-min">--°C</strong></span>
+                        <span>Max: <strong id="node-temp-max">--°C</strong></span>
+                    </div>
+                </section>
+
+                <section class="glass-card telemetry-card">
+                    <h3><i class="fa-solid fa-chart-bar"></i> Dynamic Environmental Telemetry</h3>
+                    <div class="telemetry-grid">
+                        <div class="tele-item"><span>Humidity</span><strong id="node-humidity">--%</strong></div>
+                        <div class="tele-item">
+                            <span>Wind Vector</span>
+                            <div class="wind-dir-flex">
+                                <strong id="node-wind-speed">-- km/h</strong>
+                                <i class="fa-solid fa-location-arrow" id="node-wind-arrow"></i>
+                            </div>
+                        </div>
+                        <div class="tele-item"><span>Barometric Pressure</span><strong id="node-pressure">-- hPa</strong></div>
+                        <div class="tele-item"><span>Line Visibility</span><strong id="node-visibility">-- km</strong></div>
+                        <div class="tele-item"><span>Cloud Coverage</span><strong id="node-cloud-cover">--%</strong></div>
+                        <div class="tele-item"><span>Dew Point Node</span><strong id="node-dew-point">--°C</strong></div>
+                    </div>
+                </section>
+
+                <section class="glass-card intelligence-card">
+                    <h3><i class="fa-solid fa-shield-virus"></i> Geographic & Bio Intelligence</h3>
+                    <div class="intel-split">
+                        <div class="pollen-bar-wrapper">
+                            <span>Pollen Density Matrix</span>
+                            <div class="progress-track"><div id="node-pollen-fill" class="progress-fill" style="width:0%"></div></div>
+                            <small id="node-pollen-label">Pollen: --</small>
+                        </div>
+                        <div class="risk-matrix-box">
+                            <p>🌋 Earthquake Risk: <span id="node-risk-earthquake">--</span></p>
+                            <p>🌊 Flood Risk: <span id="node-risk-flood">--</span></p>
+                            <p>🏔️ Geomorphic Class: <span id="node-geo-class">--</span></p>
+                        </div>
+                    </div>
+                    <div class="landmark-scroll" id="node-landmarks-box">
+                        <strong>Famous Regional Landmarks:</strong> Loading...
+                    </div>
+                </section>
+            </div>
+
+            <!-- CENTER COLUMN - 3D GLOBE -->
+            <div class="grid-column-stack center-stack">
+                <section class="glass-card interactive-globe-panel">
+                    <div class="panel-header-flex">
+                        <h4><i class="fa-solid fa-earth-americas"></i> INTERACTIVE GEOCENTRIC CORE</h4>
+                        <span id="globe-hud-coords">ROTATION ACTIVE</span>
+                    </div>
+                    <div class="globe-viewport-box" id="globe-drag-area">
+                        <canvas id="globe-projection-canvas" width="340" height="340"></canvas>
+                        <div class="globe-hud-readout">
+                            <span id="globe-zoom-level">ZOOM: 100%</span>
+                            <span id="globe-terminator-state">SHADOW VECTOR: LIVE</span>
+                        </div>
+                    </div>
+                    <div class="globe-console-controls">
+                        <button class="console-btn" id="trigger-random-warp"><i class="fa-solid fa-shuffle"></i> QUANTUM EXPLORER</button>
+                        <button class="console-btn" id="trigger-challenge"><i class="fa-solid fa-gamepad"></i> WEATHER CHALLENGE</button>
+                    </div>
+                </section>
+
+                <section class="glass-card solar-lunar-card">
+                    <div class="solar-arc-container">
+                        <h4>Live Heliocentric Arc Horizon</h4>
+                        <div class="arc-svg-wrap">
+                            <svg viewBox="0 0 100 50" class="sun-arc-svg">
+                                <path d="M 0 50 A 50 50 0 0 1 100 50" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-dasharray="4,4"/>
+                                <circle id="sun-arc-node" cx="50" cy="25" r="4" fill="#ffd700"/>
+                            </svg>
+                        </div>
+                        <div class="solar-times-flex">
+                            <div><small>Sunrise</small><p id="node-sunrise">--:--</p></div>
+                            <div><small>Sunset</small><p id="node-sunset">--:--</p></div>
+                        </div>
+                    </div>
+                    <div class="lunar-matrix-box">
+                        <div class="lunar-header"><span>Lunar Sync Node</span><i id="node-moon-icon" class="fa-solid fa-moon"></i></div>
+                        <p id="node-moon-phase-name">Calculating Orbit Phase...</p>
+                        <small>Day Length: <span id="node-day-length">--h --m</span></small>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN - AI + CHART -->
+            <div class="grid-column-stack">
+                <section class="glass-card ai-neural-card fiber-glow">
+                    <div class="ai-header-zone">
+                        <div class="brain-icon-wrap"><i class="fa-solid fa-brain-circuit"></i></div>
+                        <div>
+                            <h4>AI COGNITIVE CLIMATE MATRIX</h4>
+                            <p id="node-weather-mood" class="weather-personality">MOOD: ANALYZING</p>
+                        </div>
+                    </div>
+                    <div class="ai-comfort-score-row">
+                        <div class="comfort-ring-wrapper">
+                            <svg width="70" height="70" viewBox="0 0 36 36" class="comfort-ring-svg">
+                                <circle class="ring-bg" cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/>
+                                <circle id="node-comfort-circle" class="ring-fill" cx="18" cy="18" r="16" fill="none" stroke="#00f2fe" stroke-width="3" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+                            </svg>
+                            <div class="ring-text-center"><span id="node-comfort-score-num">--</span></div>
+                        </div>
+                        <div class="score-meta-label">
+                            <strong>Comfort Index</strong>
+                            <p id="node-health-advisory">Health: System nominal</p>
+                        </div>
+                    </div>
+                    <div class="ai-generative-paragraph" id="node-ai-analysis-text">
+                        Awaiting location data...
+                    </div>
+                    <div class="ai-vector-tags">
+                        <div class="ai-pill">🧥 <strong>Outfit:</strong> <span id="node-ai-outfit">--</span></div>
+                        <div class="ai-pill">🎯 <strong>Action:</strong> <span id="node-ai-activity">--</span></div>
+                        <div class="ai-pill">✈️ <strong>Travel Score:</strong> <span id="node-ai-travel-score">--/100</span></div>
+                    </div>
+                    <div class="pack-list-box">
+                        <strong>⚡ Recommended Packing:</strong>
+                        <ul id="node-ai-packing-list"></ul>
+                    </div>
+                </section>
+
+                <section class="glass-card core-chart-card">
+                    <div class="chart-header-actions">
+                        <h3>7-Day Chrono Forecast Matrix</h3>
+                        <div class="chart-interact-options">
+                            <button class="action-trigger-btn" onclick="generateWeatherPostcard()"><i class="fa-solid fa-camera-retro"></i> Postcard</button>
+                            <button class="action-trigger-btn" onclick="saveSnapshotState()"><i class="fa-solid fa-floppy-disk"></i> Snapshot</button>
+                        </div>
+                    </div>
+                    <div class="forecast-chart-render-wrapper">
+                        <canvas id="telemetry-chart-viewport"></canvas>
+                    </div>
+                    <div class="hourly-forecast-strip" id="node-hourly-forecast-container"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="glass-card dynamic-system-terminal">
+            <p id="terminal-log">SYSTEM READY // Enter a city to begin</p>
+            <div id="search-history-pills" class="history-pills-row"></div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
